@@ -83,13 +83,13 @@ export default function GigDetail() {
   return (
     <div className="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-        <Link to="/" className="hover:underline">Home</Link>
-        <ChevronRight className="w-4 h-4" />
-        <Link to="/search" className="hover:underline">Graphics & Design</Link>
-        <ChevronRight className="w-4 h-4" />
-        <Link to="/search" className="hover:underline">Logo Design</Link>
-      </div>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-slate-500 mb-6">
+        <Link to="/" className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">Home</Link>
+        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        <Link to="/search" className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">Graphics & Design</Link>
+        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        <Link to="/search" className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">Logo Design</Link>
+      </nav>
 
       <div className="grid lg:grid-cols-3 gap-12">
         {/* Left Column: Gig Details */}
@@ -107,17 +107,17 @@ export default function GigDetail() {
             />
             <div>
               <div className="flex items-center gap-2">
-                <Link to={`/profile/${MOCK_GIG.freelancer.username}`} className="font-bold text-slate-900 hover:underline">
+                <Link to={`/profile/${MOCK_GIG.freelancer.username}`} className="font-bold text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">
                   {MOCK_GIG.freelancer.name}
                 </Link>
-                <span className="text-slate-500">|</span>
+                <span className="text-slate-500" aria-hidden="true">|</span>
                 <span className="text-slate-600 font-medium">{MOCK_GIG.freelancer.level}</span>
               </div>
-              <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mt-1">
-                <Star className="w-4 h-4 fill-current" />
-                <span>{MOCK_GIG.freelancer.rating}</span>
-                <span className="text-slate-400 font-normal underline ml-1">({MOCK_GIG.freelancer.reviews} reviews)</span>
-                <span className="text-slate-300 mx-2">|</span>
+              <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mt-1" aria-label={`Rating ${MOCK_GIG.freelancer.rating} out of 5 from ${MOCK_GIG.freelancer.reviews} reviews`}>
+                <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                <span aria-hidden="true">{MOCK_GIG.freelancer.rating}</span>
+                <span className="text-slate-400 font-normal underline ml-1" aria-hidden="true">({MOCK_GIG.freelancer.reviews} reviews)</span>
+                <span className="text-slate-300 mx-2" aria-hidden="true">|</span>
                 <span className="text-slate-500 font-normal">2 Orders in Queue</span>
               </div>
             </div>
@@ -128,21 +128,24 @@ export default function GigDetail() {
             <div className="aspect-[16/9] rounded-lg overflow-hidden mb-4 bg-gray-100">
               <img 
                 src={MOCK_GIG.images[activeImage]} 
-                alt="Gig Preview" 
+                alt={`Gig preview image ${activeImage + 1}`} 
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+            <div className="flex gap-4 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="Gig image gallery">
               {MOCK_GIG.images.map((img, idx) => (
                 <button 
                   key={idx}
+                  role="tab"
+                  aria-selected={activeImage === idx}
+                  aria-label={`View image ${idx + 1}`}
                   onClick={() => setActiveImage(idx)}
                   className={cn(
-                    "relative w-32 aspect-[16/9] rounded-md overflow-hidden flex-shrink-0 border-2 transition-all",
+                    "relative w-32 aspect-[16/9] rounded-md overflow-hidden flex-shrink-0 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500",
                     activeImage === idx ? "border-green-500" : "border-transparent opacity-70 hover:opacity-100"
                   )}
                 >
-                  <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img src={img} alt="" className="w-full h-full object-cover" aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -166,16 +169,16 @@ export default function GigDetail() {
                 className="w-24 h-24 rounded-full object-cover"
               />
               <div>
-                <Link to={`/profile/${MOCK_GIG.freelancer.username}`} className="font-bold text-lg text-slate-900 hover:underline">
+                <Link to={`/profile/${MOCK_GIG.freelancer.username}`} className="font-bold text-lg text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">
                   {MOCK_GIG.freelancer.name}
                 </Link>
                 <p className="text-slate-600 mb-2">{MOCK_GIG.freelancer.level}</p>
-                <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4">
-                  <Star className="w-4 h-4 fill-current" />
-                  <span>{MOCK_GIG.freelancer.rating}</span>
-                  <span className="text-slate-400 font-normal underline ml-1">({MOCK_GIG.freelancer.reviews} reviews)</span>
+                <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4" aria-label={`Rating ${MOCK_GIG.freelancer.rating} out of 5 from ${MOCK_GIG.freelancer.reviews} reviews`}>
+                  <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                  <span aria-hidden="true">{MOCK_GIG.freelancer.rating}</span>
+                  <span className="text-slate-400 font-normal underline ml-1" aria-hidden="true">({MOCK_GIG.freelancer.reviews} reviews)</span>
                 </div>
-                <button className="px-6 py-2 border border-slate-900 rounded-md font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors">
+                <button className="px-6 py-2 border border-slate-900 rounded-md font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
                   Contact Me
                 </button>
               </div>
@@ -209,13 +212,17 @@ export default function GigDetail() {
         <div className="lg:col-span-1">
           <div className="sticky top-28 border border-gray-200 rounded-lg bg-white shadow-sm overflow-hidden">
             {/* Tabs */}
-            <div className="flex border-b border-gray-200">
+            <div className="flex border-b border-gray-200" role="tablist" aria-label="Pricing packages">
               {(['basic', 'standard', 'premium'] as const).map((tab) => (
                 <button
                   key={tab}
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  aria-controls={`package-${tab}`}
+                  id={`tab-${tab}`}
                   onClick={() => setActiveTab(tab)}
                   className={cn(
-                    "flex-1 py-4 text-center font-bold text-sm transition-colors relative",
+                    "flex-1 py-4 text-center font-bold text-sm transition-colors relative focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus-visible:z-10",
                     activeTab === tab 
                       ? "text-green-500 bg-white" 
                       : "text-slate-500 bg-gray-50 hover:bg-gray-100"
@@ -223,17 +230,17 @@ export default function GigDetail() {
                 >
                   {tab.charAt(0).toUpperCase() + tab.slice(1)}
                   {activeTab === tab && (
-                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-500" />
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-500" aria-hidden="true" />
                   )}
                 </button>
               ))}
             </div>
 
             {/* Package Details */}
-            <div className="p-6">
+            <div className="p-6" id={`package-${activeTab}`} role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
               <div className="flex justify-between items-start mb-4">
                 <h3 className="font-bold text-slate-800 text-lg">{currentPackage.name}</h3>
-                <span className="text-2xl font-light text-slate-800">${currentPackage.price}</span>
+                <span className="text-2xl font-light text-slate-800" aria-label={`Price: $${currentPackage.price}`}>${currentPackage.price}</span>
               </div>
               
               <p className="text-slate-600 text-sm mb-6 h-12">
@@ -241,17 +248,17 @@ export default function GigDetail() {
               </p>
               
               <div className="flex items-center gap-4 text-slate-700 font-bold text-sm mb-6">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4" />
-                  <span>{currentPackage.deliveryDays} Days Delivery</span>
+                <div className="flex items-center gap-2" aria-label={`Delivery time: ${currentPackage.deliveryDays} Days`}>
+                  <Clock className="w-4 h-4" aria-hidden="true" />
+                  <span aria-hidden="true">{currentPackage.deliveryDays} Days Delivery</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <RefreshCw className="w-4 h-4" />
-                  <span>{currentPackage.revisions === -1 ? 'Unlimited' : currentPackage.revisions} Revisions</span>
+                <div className="flex items-center gap-2" aria-label={`Revisions: ${currentPackage.revisions === -1 ? 'Unlimited' : currentPackage.revisions}`}>
+                  <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                  <span aria-hidden="true">{currentPackage.revisions === -1 ? 'Unlimited' : currentPackage.revisions} Revisions</span>
                 </div>
               </div>
               
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-3 mb-8" aria-label="Package features">
                 {currentPackage.features.map((feature, idx) => {
                   // Mock logic to show fewer features for basic/standard
                   const isIncluded = 
@@ -261,40 +268,41 @@ export default function GigDetail() {
                     
                   return (
                     <li key={idx} className={cn("flex items-center gap-3 text-sm", isIncluded ? "text-slate-700" : "text-slate-400")}>
-                      <Check className={cn("w-4 h-4", isIncluded ? "text-green-500" : "text-slate-300")} />
-                      <span>{feature}</span>
+                      <Check className={cn("w-4 h-4", isIncluded ? "text-green-500" : "text-slate-300")} aria-hidden="true" />
+                      <span className={isIncluded ? "" : "sr-only"}>{isIncluded ? feature : `Not included: ${feature}`}</span>
+                      <span aria-hidden="true" className={isIncluded ? "hidden" : ""}>{feature}</span>
                     </li>
                   );
                 })}
               </ul>
               
-              <button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-md transition-colors mb-3 flex items-center justify-center gap-2">
-                Continue <ChevronRight className="w-4 h-4" />
+              <button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-md transition-colors mb-3 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                Continue <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
               
-              <button className="w-full bg-white hover:bg-gray-50 text-slate-700 font-bold py-3 rounded-md border border-gray-300 transition-colors flex items-center justify-center gap-2">
+              <button className="w-full bg-white hover:bg-gray-50 text-slate-700 font-bold py-3 rounded-md border border-gray-300 transition-colors flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus-visible:ring-offset-2">
                 Compare Packages
               </button>
             </div>
             
             {/* Actions Footer */}
             <div className="bg-gray-50 p-4 border-t border-gray-200 flex justify-center gap-6">
-              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold">
-                <Heart className="w-4 h-4" /> Save
+              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm p-1">
+                <Heart className="w-4 h-4" aria-hidden="true" /> Save
               </button>
-              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold">
-                <Share2 className="w-4 h-4" /> Share
+              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm p-1">
+                <Share2 className="w-4 h-4" aria-hidden="true" /> Share
               </button>
-              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold">
-                <Flag className="w-4 h-4" /> Report
+              <button className="flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm p-1">
+                <Flag className="w-4 h-4" aria-hidden="true" /> Report
               </button>
             </div>
           </div>
           
           {/* Contact CTA */}
           <div className="mt-6 text-center">
-            <button className="text-green-500 font-semibold hover:underline flex items-center justify-center gap-2 w-full">
-              <MessageCircle className="w-4 h-4" /> Contact Seller
+            <button className="text-green-500 font-semibold hover:underline flex items-center justify-center gap-2 w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm p-1">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" /> Contact Seller
             </button>
           </div>
         </div>

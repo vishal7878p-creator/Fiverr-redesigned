@@ -57,28 +57,28 @@ export default function Search() {
       {/* Filters Bar */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-y border-gray-200 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors">
-            Category <ChevronDown className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            Category <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors">
-            Service Options <ChevronDown className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            Service Options <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors">
-            Seller Details <ChevronDown className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            Seller Details <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors">
-            Budget <ChevronDown className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            Budget <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors">
-            Delivery Time <ChevronDown className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            Delivery Time <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
         
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-2">
             <span className="text-slate-500">Sort by</span>
-            <button className="flex items-center gap-1 font-semibold text-slate-900">
-              {sortBy} <ChevronDown className="w-4 h-4" />
+            <button className="flex items-center gap-1 font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm px-1">
+              {sortBy} <ChevronDown className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -94,44 +94,45 @@ export default function Search() {
             key={gig.id} 
             className="group flex flex-col border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white"
           >
-            <Link to={`/gig/${gig.id}`} className="relative aspect-[4/3] overflow-hidden block">
+            <Link to={`/gig/${gig.id}`} className="relative aspect-[4/3] overflow-hidden block focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500" aria-label={`View gig: ${gig.title} by ${gig.freelancer}`}>
               <img 
                 src={gig.image} 
-                alt={gig.title} 
+                alt="" 
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                aria-hidden="true"
               />
-              <button className="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white hover:text-red-500">
-                <Heart className="w-4 h-4" />
+              <button aria-label="Save to favorites" className="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white hover:text-red-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus:opacity-100">
+                <Heart className="w-4 h-4" aria-hidden="true" />
               </button>
             </Link>
             
             <div className="p-4 flex-1 flex flex-col">
               <div className="flex items-center gap-3 mb-3">
-                <img src={gig.avatar} alt={gig.freelancer} className="w-8 h-8 rounded-full object-cover" />
+                <img src={gig.avatar} alt={`Avatar of ${gig.freelancer}`} className="w-8 h-8 rounded-full object-cover" />
                 <div>
-                  <Link to={`/profile/${gig.freelancer.toLowerCase().replace(' ', '-')}`} className="font-semibold text-sm text-slate-900 hover:underline">
+                  <Link to={`/profile/${gig.freelancer.toLowerCase().replace(' ', '-')}`} className="font-semibold text-sm text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">
                     {gig.freelancer}
                   </Link>
                   <p className="text-xs text-slate-500">{gig.level}</p>
                 </div>
                 {gig.pro && (
-                  <span className="ml-auto text-[10px] font-bold uppercase tracking-wider bg-[#e4e5e7] px-2 py-1 rounded text-slate-800">Pro</span>
+                  <span className="ml-auto text-[10px] font-bold uppercase tracking-wider bg-[#e4e5e7] px-2 py-1 rounded text-slate-800" aria-label="Pro Seller">Pro</span>
                 )}
               </div>
               
-              <Link to={`/gig/${gig.id}`} className="text-slate-800 hover:text-green-500 transition-colors line-clamp-2 mb-2 flex-1 text-base">
+              <Link to={`/gig/${gig.id}`} className="text-slate-800 hover:text-green-500 transition-colors line-clamp-2 mb-2 flex-1 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">
                 {gig.title}
               </Link>
               
-              <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4">
-                <Star className="w-4 h-4 fill-current" />
-                <span>{gig.rating}</span>
-                <span className="text-slate-400 font-normal">({gig.reviews})</span>
+              <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4" aria-label={`Rating ${gig.rating} out of 5 from ${gig.reviews} reviews`}>
+                <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                <span aria-hidden="true">{gig.rating}</span>
+                <span className="text-slate-400 font-normal" aria-hidden="true">({gig.reviews})</span>
               </div>
               
               <div className="border-t border-gray-100 pt-3 flex justify-between items-center">
-                <button className="text-slate-400 hover:text-slate-600">
-                  <Menu className="w-4 h-4" />
+                <button aria-label="More options" className="text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm p-1">
+                  <Menu className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <div className="flex flex-col items-end">
                   <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Starting at</span>
@@ -144,29 +145,29 @@ export default function Search() {
       </div>
 
       {/* Pagination */}
-      <div className="mt-12 flex justify-center">
+      <nav aria-label="Pagination" className="mt-12 flex justify-center">
         <div className="flex items-center gap-2">
-          <button className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-slate-400 hover:border-green-500 hover:text-green-500 transition-colors disabled:opacity-50" disabled>
-            &lt;
+          <button aria-label="Previous page" className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-slate-400 hover:border-green-500 hover:text-green-500 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500" disabled>
+            <span aria-hidden="true">&lt;</span>
           </button>
-          <button className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold">
+          <button aria-label="Page 1" aria-current="page" className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
             1
           </button>
-          <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors">
+          <button aria-label="Page 2" className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
             2
           </button>
-          <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors">
+          <button aria-label="Page 3" className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
             3
           </button>
-          <span className="text-slate-400">...</span>
-          <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors">
+          <span className="text-slate-400" aria-hidden="true">...</span>
+          <button aria-label="Page 10" className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center font-semibold text-slate-700 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
             10
           </button>
-          <button className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-slate-700 hover:border-green-500 hover:text-green-500 transition-colors">
-            &gt;
+          <button aria-label="Next page" className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-slate-700 hover:border-green-500 hover:text-green-500 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500">
+            <span aria-hidden="true">&gt;</span>
           </button>
         </div>
-      </div>
+      </nav>
     </div>
   );
 }

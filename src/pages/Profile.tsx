@@ -58,50 +58,50 @@ export default function Profile() {
             <div className="relative inline-block mb-4">
               <img 
                 src={MOCK_PROFILE.avatar} 
-                alt={MOCK_PROFILE.name} 
+                alt={`Avatar of ${MOCK_PROFILE.name}`} 
                 className="w-32 h-32 rounded-full object-cover mx-auto"
               />
-              <div className="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+              <div className="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-white rounded-full" aria-label="Online status: Online"></div>
             </div>
             <h1 className="text-2xl font-bold text-slate-900">{MOCK_PROFILE.name}</h1>
             <p className="text-slate-500 mb-2">@{MOCK_PROFILE.username}</p>
             <p className="text-slate-700 font-medium mb-4">{MOCK_PROFILE.level}</p>
             
-            <div className="flex justify-center items-center gap-1 text-yellow-500 font-bold text-sm mb-6">
-              <Star className="w-4 h-4 fill-current" />
-              <span>{MOCK_PROFILE.rating}</span>
-              <span className="text-slate-400 font-normal">({MOCK_PROFILE.reviews} reviews)</span>
+            <div className="flex justify-center items-center gap-1 text-yellow-500 font-bold text-sm mb-6" aria-label={`Rating ${MOCK_PROFILE.rating} out of 5 from ${MOCK_PROFILE.reviews} reviews`}>
+              <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+              <span aria-hidden="true">{MOCK_PROFILE.rating}</span>
+              <span className="text-slate-400 font-normal" aria-hidden="true">({MOCK_PROFILE.reviews} reviews)</span>
             </div>
             
-            <button className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-md transition-colors mb-4">
+            <button className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-md transition-colors mb-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus-visible:ring-offset-2">
               Contact Me
             </button>
-            <button className="w-full bg-white hover:bg-gray-50 text-slate-700 font-bold py-3 rounded-md border border-gray-300 transition-colors">
+            <button className="w-full bg-white hover:bg-gray-50 text-slate-700 font-bold py-3 rounded-md border border-gray-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500 focus-visible:ring-offset-2">
               Get a Quote
             </button>
             
             <div className="border-t border-gray-200 mt-6 pt-6 grid grid-cols-2 gap-y-4 text-left">
               <div>
                 <div className="flex items-center gap-2 text-slate-500 text-sm mb-1">
-                  <MapPin className="w-4 h-4" /> From
+                  <MapPin className="w-4 h-4" aria-hidden="true" /> From
                 </div>
                 <p className="font-bold text-slate-800">{MOCK_PROFILE.country}</p>
               </div>
               <div>
                 <div className="flex items-center gap-2 text-slate-500 text-sm mb-1">
-                  <User className="w-4 h-4" /> Member since
+                  <User className="w-4 h-4" aria-hidden="true" /> Member since
                 </div>
                 <p className="font-bold text-slate-800">{MOCK_PROFILE.memberSince}</p>
               </div>
               <div>
                 <div className="flex items-center gap-2 text-slate-500 text-sm mb-1">
-                  <Mail className="w-4 h-4" /> Avg. response time
+                  <Mail className="w-4 h-4" aria-hidden="true" /> Avg. response time
                 </div>
                 <p className="font-bold text-slate-800">{MOCK_PROFILE.avgResponseTime}</p>
               </div>
               <div>
                 <div className="flex items-center gap-2 text-slate-500 text-sm mb-1">
-                  <Check className="w-4 h-4" /> Last delivery
+                  <Check className="w-4 h-4" aria-hidden="true" /> Last delivery
                 </div>
                 <p className="font-bold text-slate-800">{MOCK_PROFILE.lastDelivery}</p>
               </div>
@@ -124,9 +124,9 @@ export default function Profile() {
 
           <div className="border border-gray-200 rounded-lg p-6 bg-white shadow-sm mb-6">
             <h3 className="font-bold text-slate-900 mb-4">Skills</h3>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" aria-label="Freelancer skills">
               {MOCK_PROFILE.skills.map((skill, idx) => (
-                <span key={idx} className="px-3 py-1 border border-gray-200 rounded-full text-sm text-slate-600 hover:bg-gray-50 cursor-pointer transition-colors">
+                <span key={idx} className="px-3 py-1 border border-gray-200 rounded-full text-sm text-slate-600 hover:bg-gray-50 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500" tabIndex={0}>
                   {skill}
                 </span>
               ))}
@@ -158,22 +158,23 @@ export default function Profile() {
             <h2 className="text-2xl font-bold text-slate-900 mb-6">{MOCK_PROFILE.name}'s Gigs</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {MOCK_PROFILE.gigs.map((gig) => (
-                <Link to={`/gig/${gig.id}`} key={gig.id} className="group flex flex-col border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white">
+                <Link to={`/gig/${gig.id}`} key={gig.id} className="group flex flex-col border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500" aria-label={`View gig: ${gig.title}`}>
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img 
                       src={gig.image} 
-                      alt={gig.title} 
+                      alt="" 
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      aria-hidden="true"
                     />
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
                     <h3 className="text-slate-800 hover:text-green-500 transition-colors line-clamp-2 mb-2 flex-1 text-sm font-medium">
                       {gig.title}
                     </h3>
-                    <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4">
-                      <Star className="w-4 h-4 fill-current" />
-                      <span>{gig.rating}</span>
-                      <span className="text-slate-400 font-normal">({gig.reviews})</span>
+                    <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4" aria-label={`Rating ${gig.rating} out of 5 from ${gig.reviews} reviews`}>
+                      <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                      <span aria-hidden="true">{gig.rating}</span>
+                      <span className="text-slate-400 font-normal" aria-hidden="true">({gig.reviews})</span>
                     </div>
                     <div className="border-t border-gray-100 pt-3 flex justify-between items-center">
                       <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Starting at</span>

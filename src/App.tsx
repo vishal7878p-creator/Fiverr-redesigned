@@ -18,8 +18,14 @@ export default function App() {
   return (
     <Router>
       <div className="flex min-h-screen flex-col bg-white text-slate-900 font-sans">
+        <a 
+          href="#main-content" 
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-green-600 text-white px-6 py-3 rounded-md z-[100] font-bold shadow-lg focus:outline-none focus:ring-4 focus:ring-green-300"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1 focus:outline-none" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />

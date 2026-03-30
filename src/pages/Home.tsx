@@ -4,12 +4,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 
 const POPULAR_SERVICES = [
-  { title: 'Website Development', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400&h=300' },
-  { title: 'Logo Design', image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=400&h=300' },
-  { title: 'SEO', image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&q=80&w=400&h=300' },
-  { title: 'Architecture & Interior Design', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=400&h=300' },
-  { title: 'Social Media Marketing', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=400&h=300' },
-  { title: 'Voice Over', image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'Math & Science Tutoring', image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'Essay Writing Help', image: 'https://images.unsplash.com/photo-1455390582262-044cdead2708?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'Coding Lessons', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'Language Practice', image: 'https://images.unsplash.com/photo-1546410531-bea4d4b67060?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'College Application Prep', image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=400&h=300' },
+  { title: 'Music Lessons', image: 'https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&q=80&w=400&h=300' },
 ];
 
 const FEATURED_GIGS = [
@@ -88,11 +88,13 @@ export default function Home() {
               Find the perfect <span className="font-serif italic font-light">freelance</span> services for your business
             </h1>
             
-            <form onSubmit={handleSearch} className="flex w-full max-w-2xl bg-white rounded-md overflow-hidden">
+            <form onSubmit={handleSearch} className="flex w-full max-w-2xl bg-white rounded-md overflow-hidden focus-within:ring-4 focus-within:ring-green-500" role="search">
               <div className="flex-1 flex items-center px-4">
-                <SearchIcon className="w-5 h-5 text-gray-400" />
+                <SearchIcon className="w-5 h-5 text-gray-400" aria-hidden="true" />
+                <label htmlFor="hero-search" className="sr-only">Search for services</label>
                 <input 
-                  type="text" 
+                  id="hero-search"
+                  type="search" 
                   placeholder="What service are you looking for today?"
                   className="w-full py-4 px-3 text-slate-900 outline-none placeholder:text-gray-500"
                   value={searchQuery}
@@ -101,7 +103,8 @@ export default function Home() {
               </div>
               <button 
                 type="submit"
-                className="bg-green-500 hover:bg-green-600 text-white px-8 font-semibold transition-colors"
+                aria-label="Search"
+                className="bg-green-500 hover:bg-green-600 text-white px-8 font-semibold transition-colors focus:outline-none"
               >
                 Search
               </button>
@@ -110,10 +113,10 @@ export default function Home() {
             <div className="mt-6 flex items-center gap-4 text-sm font-medium">
               <span className="text-gray-300">Popular:</span>
               <div className="flex gap-2 flex-wrap">
-                <Link to="/search?q=website+design" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors">Website Design</Link>
-                <Link to="/search?q=wordpress" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors">WordPress</Link>
-                <Link to="/search?q=logo+design" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors">Logo Design</Link>
-                <Link to="/search?q=ai+services" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors">AI Services</Link>
+                <Link to="/search?q=website+design" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">Website Design</Link>
+                <Link to="/search?q=wordpress" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">WordPress</Link>
+                <Link to="/search?q=logo+design" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">Logo Design</Link>
+                <Link to="/search?q=ai+services" className="border border-white/40 rounded-full px-3 py-1 hover:bg-white hover:text-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">AI Services</Link>
               </div>
             </div>
           </motion.div>
@@ -140,15 +143,16 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-slate-800 mb-10">Popular services</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
             {POPULAR_SERVICES.map((service, idx) => (
-              <Link to={`/search?q=${service.title}`} key={idx} className="group cursor-pointer rounded-lg overflow-hidden relative aspect-[3/4]">
+              <Link to={`/search?q=${service.title}`} key={idx} className="group cursor-pointer rounded-lg overflow-hidden relative aspect-[3/4] focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500" aria-label={`Search for ${service.title}`}>
                 <img 
                   src={service.image} 
-                  alt={service.title} 
+                  alt="" 
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  aria-hidden="true"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" aria-hidden="true"></div>
                 <div className="absolute top-4 left-4 right-4">
-                  <span className="text-white font-medium text-sm opacity-90">Build your brand</span>
+                  <span className="text-white font-medium text-sm opacity-90">Student Hub</span>
                   <h3 className="text-white font-bold text-xl leading-tight mt-1">{service.title}</h3>
                 </div>
               </Link>
@@ -219,26 +223,27 @@ export default function Home() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {FEATURED_GIGS.map((gig) => (
-              <Link to={`/gig/${gig.id}`} key={gig.id} className="group flex flex-col border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white">
+              <Link to={`/gig/${gig.id}`} key={gig.id} className="group flex flex-col border border-gray-200 rounded-md overflow-hidden hover:shadow-lg transition-shadow bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500" aria-label={`View gig: ${gig.title} by ${gig.freelancer}`}>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img 
                     src={gig.image} 
-                    alt={gig.title} 
+                    alt="" 
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    aria-hidden="true"
                   />
                 </div>
                 <div className="p-4 flex-1 flex flex-col">
                   <div className="flex items-center gap-2 mb-3">
-                    <img src={gig.avatar} alt={gig.freelancer} className="w-6 h-6 rounded-full object-cover" />
+                    <img src={gig.avatar} alt={`Avatar of ${gig.freelancer}`} className="w-6 h-6 rounded-full object-cover" />
                     <span className="font-semibold text-sm text-slate-900">{gig.freelancer}</span>
                   </div>
-                  <h3 className="text-slate-800 hover:text-green-500 transition-colors line-clamp-2 mb-2 flex-1">
+                  <h3 className="text-slate-800 group-hover:text-green-500 transition-colors line-clamp-2 mb-2 flex-1">
                     {gig.title}
                   </h3>
-                  <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4">
-                    <Star className="w-4 h-4 fill-current" />
-                    <span>{gig.rating}</span>
-                    <span className="text-slate-400 font-normal">({gig.reviews})</span>
+                  <div className="flex items-center gap-1 text-yellow-500 font-bold text-sm mb-4" aria-label={`Rating ${gig.rating} out of 5 from ${gig.reviews} reviews`}>
+                    <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                    <span aria-hidden="true">{gig.rating}</span>
+                    <span className="text-slate-400 font-normal" aria-hidden="true">({gig.reviews})</span>
                   </div>
                   <div className="border-t border-gray-100 pt-3 flex justify-between items-center">
                     <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Starting at</span>
@@ -265,7 +270,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Suddenly it's all so <span className="font-serif italic font-light">doable.</span></h2>
             <Link 
               to="/search" 
-              className="inline-block bg-green-500 hover:bg-green-600 text-white font-semibold px-8 py-3 rounded-md transition-colors text-lg"
+              className="inline-block bg-green-500 hover:bg-green-600 text-white font-semibold px-8 py-3 rounded-md transition-colors text-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
             >
               Join Fiverr
             </Link>

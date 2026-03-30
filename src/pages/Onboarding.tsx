@@ -26,14 +26,14 @@ export default function Onboarding() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Progress Bar */}
-        <div className="mb-12">
-          <div className="flex justify-between mb-2">
-            <span className="text-xs font-semibold text-green-600 uppercase tracking-wider">Personal Info</span>
-            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 2 ? "text-green-600" : "text-gray-400")}>Professional Info</span>
-            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 3 ? "text-green-600" : "text-gray-400")}>Linked Accounts</span>
-            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 4 ? "text-green-600" : "text-gray-400")}>Account Security</span>
+        <div className="mb-12" aria-label="Onboarding progress">
+          <div className="flex justify-between mb-2" role="list">
+            <span className="text-xs font-semibold text-green-600 uppercase tracking-wider" role="listitem" aria-current={step === 1 ? "step" : undefined}>Personal Info</span>
+            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 2 ? "text-green-600" : "text-gray-400")} role="listitem" aria-current={step === 2 ? "step" : undefined}>Professional Info</span>
+            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 3 ? "text-green-600" : "text-gray-400")} role="listitem" aria-current={step === 3 ? "step" : undefined}>Linked Accounts</span>
+            <span className={cn("text-xs font-semibold uppercase tracking-wider", step >= 4 ? "text-green-600" : "text-gray-400")} role="listitem" aria-current={step === 4 ? "step" : undefined}>Account Security</span>
           </div>
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden flex">
+          <div className="h-2 bg-gray-200 rounded-full overflow-hidden flex" role="progressbar" aria-valuenow={(step / 4) * 100} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full bg-green-500 transition-all duration-500" style={{ width: `${(step / 4) * 100}%` }}></div>
           </div>
         </div>
@@ -48,24 +48,24 @@ export default function Onboarding() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">First Name *</label>
-                  <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="John" />
+                  <label htmlFor="firstName" className="block text-sm font-medium text-slate-700 mb-1">First Name *</label>
+                  <input id="firstName" type="text" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="John" aria-required="true" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Last Name *</label>
-                  <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Doe" />
+                  <label htmlFor="lastName" className="block text-sm font-medium text-slate-700 mb-1">Last Name *</label>
+                  <input id="lastName" type="text" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Doe" aria-required="true" />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Profile Picture *</label>
                 <div className="flex items-center gap-6 mt-2">
-                  <div className="w-24 h-24 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400">
+                  <div className="w-24 h-24 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400" aria-hidden="true">
                     <User className="w-8 h-8" />
                   </div>
                   <div>
-                    <button className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-slate-700 hover:bg-gray-50 flex items-center gap-2">
-                      <Upload className="w-4 h-4" /> Upload Image
+                    <button className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-slate-700 hover:bg-gray-50 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500" aria-label="Upload profile picture">
+                      <Upload className="w-4 h-4" aria-hidden="true" /> Upload Image
                     </button>
                     <p className="text-xs text-slate-500 mt-2">Must be a real photo of you. Max size 2MB.</p>
                   </div>
@@ -73,11 +73,13 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Description *</label>
+                <label htmlFor="description" className="block text-sm font-medium text-slate-700 mb-1">Description *</label>
                 <textarea 
+                  id="description"
                   rows={5} 
                   className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none resize-none"
                   placeholder="Share a bit about your work experience, cool projects you've completed, and your area of expertise."
+                  aria-required="true"
                 ></textarea>
                 <div className="flex justify-between mt-1">
                   <span className="text-xs text-slate-500">Min. 150 characters</span>
@@ -95,8 +97,8 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Your Occupation *</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-white">
+                <label htmlFor="occupation" className="block text-sm font-medium text-slate-700 mb-1">Your Occupation *</label>
+                <select id="occupation" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-white" aria-required="true">
                   <option value="">Select Occupation</option>
                   <option value="graphics">Graphics & Design</option>
                   <option value="programming">Programming & Tech</option>
@@ -107,25 +109,25 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Skills *</label>
+                <label htmlFor="skillInput" className="block text-sm font-medium text-slate-700 mb-1">Skills *</label>
                 <div className="flex gap-2 mb-2">
-                  <input type="text" className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="e.g. Voice Talent" />
-                  <select className="w-32 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-white">
+                  <input id="skillInput" type="text" className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="e.g. Voice Talent" aria-label="Enter a skill" />
+                  <select className="w-32 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-white" aria-label="Select skill level">
                     <option value="">Level</option>
                     <option value="beginner">Beginner</option>
                     <option value="intermediate">Intermediate</option>
                     <option value="expert">Expert</option>
                   </select>
-                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md font-medium hover:bg-slate-800">Add</button>
+                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md font-medium hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">Add</button>
                 </div>
-                <div className="flex flex-wrap gap-2 mt-3">
+                <div className="flex flex-wrap gap-2 mt-3" aria-label="Added skills">
                   <span className="px-3 py-1 bg-gray-100 border border-gray-200 rounded-full text-sm text-slate-700 flex items-center gap-2">
                     Logo Design <span className="text-gray-400 text-xs">Expert</span>
-                    <button className="text-gray-400 hover:text-red-500">&times;</button>
+                    <button className="text-gray-400 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-full" aria-label="Remove Logo Design skill">&times;</button>
                   </span>
                   <span className="px-3 py-1 bg-gray-100 border border-gray-200 rounded-full text-sm text-slate-700 flex items-center gap-2">
                     Adobe Illustrator <span className="text-gray-400 text-xs">Expert</span>
-                    <button className="text-gray-400 hover:text-red-500">&times;</button>
+                    <button className="text-gray-400 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-full" aria-label="Remove Adobe Illustrator skill">&times;</button>
                   </span>
                 </div>
               </div>
@@ -133,11 +135,11 @@ export default function Onboarding() {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Education</label>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
-                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="College/University Name" />
-                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Title" />
-                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Year of graduation" />
+                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="College/University Name" aria-label="College or University Name" />
+                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Title" aria-label="Degree Title" />
+                  <input type="text" className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none" placeholder="Year of graduation" aria-label="Year of graduation" />
                 </div>
-                <button className="text-green-500 font-medium text-sm hover:underline">Add Education</button>
+                <button className="text-green-500 font-medium text-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded-sm">Add Education</button>
               </div>
             </div>
           )}
@@ -165,12 +167,12 @@ export default function Onboarding() {
                       <p className="text-sm text-slate-500">Connected</p>
                     </div>
                   </div>
-                  <button className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-slate-700 hover:bg-gray-50">Disconnect</button>
+                  <button className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-slate-700 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">Disconnect</button>
                 </div>
 
                 <div className="flex items-center justify-between p-4 border border-gray-200 rounded-md">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center" aria-hidden="true">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clipRule="evenodd" />
                       </svg>
@@ -180,12 +182,12 @@ export default function Onboarding() {
                       <p className="text-sm text-slate-500">Not connected</p>
                     </div>
                   </div>
-                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800">Connect</button>
+                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">Connect</button>
                 </div>
                 
                 <div className="flex items-center justify-between p-4 border border-gray-200 rounded-md">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center" aria-hidden="true">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                       </svg>
@@ -195,7 +197,7 @@ export default function Onboarding() {
                       <p className="text-sm text-slate-500">Not connected</p>
                     </div>
                   </div>
-                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800">Connect</button>
+                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">Connect</button>
                 </div>
               </div>
             </div>
@@ -231,7 +233,7 @@ export default function Onboarding() {
                       <p className="text-sm text-slate-500">We'll never share your phone number.</p>
                     </div>
                   </div>
-                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800">Add Phone Number</button>
+                  <button className="px-4 py-2 bg-slate-900 text-white rounded-md text-sm font-medium hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">Add Phone Number</button>
                 </div>
               </div>
             </div>
@@ -241,7 +243,8 @@ export default function Onboarding() {
             {step > 1 ? (
               <button 
                 onClick={handleBack}
-                className="px-6 py-2.5 border border-gray-300 rounded-md font-semibold text-slate-700 hover:bg-gray-50 transition-colors"
+                className="px-6 py-2.5 border border-gray-300 rounded-md font-semibold text-slate-700 hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+                aria-label="Go to previous step"
               >
                 Back
               </button>
@@ -251,9 +254,10 @@ export default function Onboarding() {
             
             <button 
               onClick={handleNext}
-              className="px-8 py-2.5 bg-green-500 text-white rounded-md font-semibold hover:bg-green-600 transition-colors flex items-center gap-2"
+              className="px-8 py-2.5 bg-green-500 text-white rounded-md font-semibold hover:bg-green-600 transition-colors flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
+              aria-label={step === 4 ? 'Finish onboarding and create gig' : 'Go to next step'}
             >
-              {step === 4 ? 'Finish & Create Gig' : 'Continue'} <ChevronRight className="w-4 h-4" />
+              {step === 4 ? 'Finish & Create Gig' : 'Continue'} <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
